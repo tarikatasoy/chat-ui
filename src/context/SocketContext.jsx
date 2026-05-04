@@ -18,7 +18,7 @@ export const SocketProvider = ({ children }) => {
 
   useEffect(() => {
     if (token) {
-      const newSocket = io('http://chat.tarikatasoy.com/api', {
+      const newSocket = io('https://chat.tarikatasoy.com', {
         auth: {
           token: token,
         },
