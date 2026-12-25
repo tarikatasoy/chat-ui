@@ -1,69 +1,46 @@
-# React + TypeScript + Vite
+# chat-ui
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Gerçek zamanlı sohbet uygulamasının arayüzü: kayıt/giriş, arkadaşlık istekleri, birebir mesajlaşma, çevrimiçi ve "yazıyor" bilgisi, açık/koyu tema. Backend'i: [chat-backend](https://github.com/tarikatasoy/chat-backend).
 
-Currently, two official plugins are available:
+**Teknolojiler:** React 19, TypeScript, Vite, Redux Toolkit, Socket.IO, Tailwind CSS 4, shadcn/ui
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Kurulum
 
-## Expanding the ESLint configuration
+Node.js 22.12 veya üstü gerekir.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cp .env.example .env     # yerel backend adresi (http://localhost:4000)
+npm install
+npm run dev              # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`.env` oluşturmazsanız arayüz yayındaki sunucuya (`https://chat.tarikatasoy.com`) bağlanır.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Komut | Ne yapar |
+| --- | --- |
+| `npm run dev` | Geliştirme sunucusu |
+| `npm run build` | Tip kontrolü ve üretim derlemesi (`dist/`) |
+| `npm run lint` | ESLint |
+| `npm test` | Testler |
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Docker
+
+```bash
+docker build --build-arg VITE_API_URL=https://chat.example.com -t chat-ui .
+docker run -p 8080:80 chat-ui
+```
+
+`VITE_API_URL` derleme sırasında koda gömülür; değiştirince yeniden derlemek gerekir.
+
+## Klasörler
+
+```
+src/
+  components/      ortak parçalar (ui/ shadcn bileşenleri)
+  context/         socket bağlantısı, sunucu olaylarını store'a aktarır
+  features/
+    auth/          giriş, kayıt, oturum
+    chat/          sohbet listesi, mesajlar
+    friends/       arkadaşlar, istekler, kullanıcı arama
+  lib/             API istemcisi, tema, tarih biçimleri
 ```
